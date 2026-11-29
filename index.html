@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0b1120">
+  <meta name="description" content="Control your iLink ceiling light: colors, effects, music sync and your own animations.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Lumen">
+  <title>Lumen</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="css/app.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <svg width="0" height="0" class="sprite" aria-hidden="true">
+    <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 2v10"/><path d="M18.4 6.6a9 9 0 1 1-12.77.04"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><circle cx="13.5" cy="6.5" r="1"/><circle cx="17.5" cy="10.5" r="1"/><circle cx="8.5" cy="7.5" r="1"/><circle cx="6.5" cy="12.5" r="1"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.65-.75 1.65-1.69 0-.44-.18-.84-.44-1.13-.29-.29-.44-.65-.44-1.13a1.64 1.64 0 0 1 1.67-1.67h2c3.05 0 5.55-2.5 5.55-5.55C21.97 6.01 17.46 2 12 2z"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M9.94 15.5A2 2 0 0 0 8.5 14.06l-6.14-1.58a.5.5 0 0 1 0-.96L8.5 9.94A2 2 0 0 0 9.94 8.5l1.58-6.14a.5.5 0 0 1 .96 0l1.58 6.14a2 2 0 0 0 1.44 1.44l6.14 1.58a.5.5 0 0 1 0 .96l-6.14 1.58a2 2 0 0 0-1.44 1.44l-1.58 6.14a.5.5 0 0 1-.96 0z"/></symbol>
+    <symbol id="i-studio" viewBox="0 0 24 24"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></symbol>
+    <symbol id="i-bluetooth" viewBox="0 0 24 24"><path d="m7 7 10 10-5 5V2l5 5L7 17"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M6 3.5v17a1 1 0 0 0 1.5.86l14-8.5a1 1 0 0 0 0-1.72l-14-8.5A1 1 0 0 0 6 3.5z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></symbol>
+    <symbol id="i-left" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-sun-dim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 4h.01M20 12h.01M12 20h.01M4 12h.01M17.66 6.34h.01M17.66 17.66h.01M6.34 17.66h.01M6.34 6.34h.01"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v3"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24"><path d="M21.17 6.81a1 1 0 0 0-3.99-3.99L3.84 16.17a2 2 0 0 0-.5.83l-1.32 4.35a.5.5 0 0 0 .62.62l4.35-1.32a2 2 0 0 0 .83-.5z"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M3 6h.01M3 12h.01M3 18h.01M8 6h13M8 12h13M8 18h13"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24"><path d="M15.2 3a2 2 0 0 1 1.4.6l3.8 3.8a2 2 0 0 1 .6 1.4V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z"/><path d="M17 21v-7a1 1 0 0 0-1-1H8a1 1 0 0 0-1 1v7M7 3v4a1 1 0 0 0 1 1h7"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></symbol>
+    <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6A1.4 1.4 0 0 1 5.4 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6M19.4 18.4a9 9 0 0 0 0-12.8"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+  </svg>
+
+  <a class="skip" href="#main">Skip to controls</a>
+
+  <header class="top">
+    <div class="lamp" id="lamp" aria-hidden="true"><span class="lamp-core"></span></div>
+    <div class="top-info">
+      <button class="conn" id="conn" type="button" data-state="idle">
+        <span class="dot" aria-hidden="true"></span><span id="conn-text">Not connected</span>
+      </button>
+      <p class="now" id="now-title" aria-live="polite">Warm orange</p>
+      <p class="now-sub" id="now-sub">80% brightness</p>
+    </div>
+    <button class="power" id="power" type="button" aria-pressed="true" aria-label="Light power">
+      <svg class="icon icon-lg"><use href="#i-power"/></svg>
+    </button>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <!-- COLOR -->
+    <section class="view" id="view-color" role="tabpanel" aria-labelledby="tab-color">
+      <div class="seg" role="radiogroup" aria-label="Light mode">
+        <button type="button" role="radio" data-mode="color" aria-checked="true">Color</button>
+        <button type="button" role="radio" data-mode="white" aria-checked="false">White</button>
+      </div>
+
+      <div id="mode-color">
+        <div class="wheel-wrap"><div class="wheel" id="wheel"></div></div>
+        <h2 class="label">Quick colors</h2>
+        <div class="swatches" id="quick"></div>
+        <div class="row-head">
+          <h2 class="label">Favorites</h2>
+          <button type="button" class="link" id="fav-edit" hidden>Edit</button>
+        </div>
+        <div class="swatches" id="favorites"></div>
+      </div>
+
+      <div id="mode-white" hidden>
+        <h2 class="label">White tone</h2>
+        <div class="whites" id="whites" role="radiogroup" aria-label="White tone"></div>
+        <div class="card slider-card tone-card">
+          <label class="label" for="tone">Fine-tune warmth</label>
+          <div class="slider-row">
+            <span class="small" aria-hidden="true">Cool</span>
+            <input type="range" id="tone" class="range range-tone" min="0" max="255" value="128">
+            <span class="small" aria-hidden="true">Warm</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="card slider-card">
+        <div class="row-head">
+          <label class="label" for="brightness">Brightness</label>
+          <output id="brightness-out" for="brightness">80%</output>
+        </div>
+        <div class="slider-row">
+          <svg class="icon" aria-hidden="true"><use href="#i-sun-dim"/></svg>
+          <input type="range" id="brightness" class="range range-bright" min="1" max="100" value="80">
+          <svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- EFFECTS -->
+    <section class="view" id="view-effects" role="tabpanel" aria-labelledby="tab-effects" hidden>
+      <div class="card playing" id="playing" hidden>
+        <div class="playing-bar" id="playing-bar"></div>
+        <div class="row-head">
+          <div>
+            <p class="eyebrow">Now playing</p>
+            <p class="playing-name" id="playing-name">Rainbow</p>
+          </div>
+          <button type="button" class="btn btn-ghost" id="playing-stop">
+            <svg class="icon" aria-hidden="true"><use href="#i-stop"/></svg>Stop
+          </button>
+        </div>
+        <div class="row-head" id="speed-row">
+          <label class="label" for="speed">Speed</label>
+          <output id="speed-out" for="speed">1×</output>
+        </div>
+        <input type="range" id="speed" class="range" min="0" max="8" step="1" value="4">
+      </div>
+
+      <div>
+        <h2 class="section-title">Built into the light</h2>
+        <p class="muted">These run on the light itself, so they keep going when your phone is off.</p>
+      </div>
+      <div class="scenes" id="scenes" aria-label="Built-in light effects" role="group"></div>
+
+      <div class="card music">
+        <div class="music-head">
+          <span class="badge-icon" aria-hidden="true"><svg class="icon"><use href="#i-mic"/></svg></span>
+          <div>
+            <h2 class="card-title">Music sync</h2>
+            <p class="muted">Uses your phone's microphone to pulse the light to the beat.</p>
+          </div>
+        </div>
+        <div class="seg seg-sm" role="radiogroup" aria-label="Music style">
+          <button type="button" role="radio" data-music="rainbow" aria-checked="true">Rainbow beats</button>
+          <button type="button" role="radio" data-music="color" aria-checked="false">My color</button>
+        </div>
+        <div class="row-head">
+          <label class="label" for="sensitivity">Sensitivity</label>
+          <output id="sensitivity-out" for="sensitivity">6</output>
+        </div>
+        <input type="range" id="sensitivity" class="range" min="1" max="10" value="6">
+        <button type="button" class="btn btn-primary btn-block" id="music-btn">
+          <svg class="icon" aria-hidden="true"><use href="#i-mic"/></svg><span>Start music sync</span>
+        </button>
+      </div>
+
+      <div class="row-head">
+        <h2 class="section-title">My animations</h2>
+        <button type="button" class="btn btn-ghost btn-sm" data-go="studio" data-new>
+          <svg class="icon" aria-hidden="true"><use href="#i-plus"/></svg>New
+        </button>
+      </div>
+      <div class="grid" id="mine"></div>
+
+      <h2 class="section-title">Phone effects</h2>
+      <p class="muted">Played from this app. Tap the pencil to make your own version.</p>
+      <div class="grid" id="presets"></div>
+    </section>
+
+    <!-- STUDIO -->
+    <section class="view" id="view-studio" role="tabpanel" aria-labelledby="tab-studio" hidden>
+      <div class="studio-top">
+        <label class="sr-only" for="anim-name">Animation name</label>
+        <input id="anim-name" class="name-input" maxlength="40" autocomplete="off" placeholder="Name your animation">
+        <button type="button" class="icon-btn" id="studio-open" aria-label="Open a saved animation">
+          <svg class="icon"><use href="#i-list"/></svg>
+        </button>
+        <button type="button" class="icon-btn" id="studio-new" aria-label="Start a new animation">
+          <svg class="icon"><use href="#i-plus"/></svg>
+        </button>
+      </div>
+
+      <div class="timeline-wrap">
+        <div class="timeline" id="timeline" role="img" aria-label="Animation timeline"><span class="playhead" id="playhead"></span></div>
+        <div class="timeline-meta">
+          <span id="anim-length">0 s</span>
+          <label class="switch">
+            <input type="checkbox" id="anim-loop" checked>
+            <span class="switch-ui" aria-hidden="true"></span>
+            <span>Loop</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="row-head">
+        <h2 class="label" id="steps-label">Color steps</h2>
+        <span class="muted small">Tap a step to edit it</span>
+      </div>
+      <div class="steps" id="steps" role="listbox" aria-labelledby="steps-label" aria-orientation="horizontal"></div>
+
+      <div class="card step-editor" id="step-editor">
+        <div class="row-head">
+          <h2 class="card-title" id="step-title">Step 1</h2>
+          <div class="tool-row">
+            <button type="button" class="icon-btn" id="step-left" aria-label="Move step earlier"><svg class="icon"><use href="#i-left"/></svg></button>
+            <button type="button" class="icon-btn" id="step-right" aria-label="Move step later"><svg class="icon"><use href="#i-right"/></svg></button>
+            <button type="button" class="icon-btn" id="step-dup" aria-label="Duplicate step"><svg class="icon"><use href="#i-copy"/></svg></button>
+            <button type="button" class="icon-btn danger" id="step-del" aria-label="Delete step"><svg class="icon"><use href="#i-trash"/></svg></button>
+          </div>
+        </div>
+        <div class="swatches" id="step-swatches"></div>
+        <div class="step-color">
+          <div class="wheel wheel-sm" id="step-wheel"></div>
+          <label class="hex">
+            <span class="label">Exact color</span>
+            <input type="color" id="step-hex">
+          </label>
+        </div>
+        <div class="row-head">
+          <label class="label" for="step-fade">Fade in</label>
+          <output id="step-fade-out" for="step-fade">0.5 s</output>
+        </div>
+        <input type="range" id="step-fade" class="range" min="0" max="100" step="0.5">
+        <div class="row-head">
+          <label class="label" for="step-hold">Hold</label>
+          <output id="step-hold-out" for="step-hold">0.5 s</output>
+        </div>
+        <input type="range" id="step-hold" class="range" min="0" max="100" step="0.5">
+      </div>
+
+      <div class="studio-actions">
+        <button type="button" class="btn btn-ghost" id="studio-play">
+          <svg class="icon" aria-hidden="true"><use href="#i-play"/></svg><span>Preview</span>
+        </button>
+        <button type="button" class="btn btn-primary" id="studio-save">
+          <svg class="icon" aria-hidden="true"><use href="#i-save"/></svg><span>Save</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- DEVICE -->
+    <section class="view" id="view-device" role="tabpanel" aria-labelledby="tab-device" hidden>
+      <div class="card device-card">
+        <span class="badge-icon big" aria-hidden="true"><svg class="icon icon-lg"><use href="#i-bluetooth"/></svg></span>
+        <h2 class="card-title" id="device-name">No light connected</h2>
+        <p class="muted" id="device-help">Turn the light on, close the iLink app, then tap Connect.</p>
+        <button type="button" class="btn btn-primary btn-block" id="connect-btn">Connect to light</button>
+        <button type="button" class="link" id="connect-all">Light not listed? Show all Bluetooth devices</button>
+      </div>
+
+      <div class="card notice" id="no-ble" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-info"/></svg>
+        <div>
+          <h2 class="card-title">This browser can't use Bluetooth</h2>
+          <p class="muted" id="no-ble-text"></p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="music-head">
+          <span class="badge-icon" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></span>
+          <div>
+            <h2 class="card-title">Schedule</h2>
+            <p class="muted">The light keeps this schedule by itself, every day, even when your phone is off.</p>
+          </div>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="timer-on">
+          <span class="switch-ui" aria-hidden="true"></span>
+          <span>Turn on and off automatically</span>
+        </label>
+        <div class="time-row" id="timer-times">
+          <label class="time-field"><span class="label">Turn on at</span><input type="time" id="on-at" required></label>
+          <label class="time-field"><span class="label">Turn off at</span><input type="time" id="off-at" required></label>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="music-head">
+          <span class="badge-icon" aria-hidden="true"><svg class="icon"><use href="#i-speaker"/></svg></span>
+          <div>
+            <h2 class="card-title">Speaker</h2>
+            <p class="muted">Your light is also a Bluetooth speaker.</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-block" id="speaker-mode">
+          <svg class="icon" aria-hidden="true"><use href="#i-speaker"/></svg>Play my music through the light
+        </button>
+        <p class="muted small">Then open your phone's Bluetooth settings, connect to the light's speaker and play any song. The "Music" effect above dances to it.</p>
+        <div class="row-head">
+          <label class="label" for="volume">Volume</label>
+          <output id="volume-out" for="volume">16</output>
+        </div>
+        <input type="range" id="volume" class="range" min="0" max="32" value="16">
+        <h3 class="label" id="eq-label">Sound style</h3>
+        <div class="chips" id="eq" role="radiogroup" aria-labelledby="eq-label"></div>
+      </div>
+
+      <div class="card" id="install-card">
+        <h2 class="card-title">Add to home screen</h2>
+        <p class="muted" id="install-text">Open your browser menu and choose "Add to Home Screen" (or "Install app").</p>
+        <button type="button" class="btn btn-ghost btn-block" id="install-btn" hidden>
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>Install Lumen
+        </button>
+      </div>
+
+      <details class="card advanced">
+        <summary>Advanced</summary>
+        <label class="label" for="raw">Send raw bytes (hex)</label>
+        <div class="raw-row">
+          <input id="raw" class="text-input" placeholder="55 AA 01 08 05 01" autocomplete="off" spellcheck="false" aria-describedby="raw-help">
+          <button type="button" class="btn btn-ghost" id="raw-send">Send</button>
+        </div>
+        <p class="muted small" id="raw-help">Leave out the last byte. The checksum is added for you.</p>
+        <h3 class="label">Activity</h3>
+        <ol class="log" id="log" aria-live="off"></ol>
+        <button type="button" class="btn btn-ghost btn-block danger" id="reset">Erase all saved data</button>
+      </details>
+    </section>
+  </main>
+
+  <nav class="tabs" role="tablist" aria-label="Sections">
+    <button type="button" role="tab" id="tab-color" aria-controls="view-color" data-tab="color" aria-selected="true">
+      <svg class="icon" aria-hidden="true"><use href="#i-palette"/></svg><span>Color</span>
+    </button>
+    <button type="button" role="tab" id="tab-effects" aria-controls="view-effects" data-tab="effects" aria-selected="false">
+      <svg class="icon" aria-hidden="true"><use href="#i-sparkles"/></svg><span>Effects</span>
+    </button>
+    <button type="button" role="tab" id="tab-studio" aria-controls="view-studio" data-tab="studio" aria-selected="false">
+      <svg class="icon" aria-hidden="true"><use href="#i-studio"/></svg><span>Studio</span>
+    </button>
+    <button type="button" role="tab" id="tab-device" aria-controls="view-device" data-tab="device" aria-selected="false">
+      <svg class="icon" aria-hidden="true"><use href="#i-bluetooth"/></svg><span>Light</span>
+    </button>
+  </nav>
+
+  <dialog class="sheet" id="open-sheet" aria-labelledby="open-title">
+    <div class="sheet-head">
+      <h2 class="card-title" id="open-title">Open animation</h2>
+      <button type="button" class="icon-btn" data-close aria-label="Close"><svg class="icon"><use href="#i-x"/></svg></button>
+    </div>
+    <h3 class="label">My animations</h3>
+    <div class="pick-list" id="open-mine"></div>
+    <h3 class="label">Start from a built-in effect</h3>
+    <div class="pick-list" id="open-presets"></div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span id="toast-text"></span>
+    <button type="button" class="link" id="toast-action" hidden></button>
+  </div>
+</body>
+</html>
